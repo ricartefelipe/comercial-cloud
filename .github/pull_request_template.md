@@ -16,7 +16,7 @@
 
 ## Git / qualidade
 
-- [ ] Sem trailers de co-autoria nem menções a ferramentas de IA nos commits
+- [ ] Mensagens de commit sem trailers de coautoria
 - [ ] Base correta (`develop` para features; `main` só para release/hotfix)
 
 Ver `docs/GITFLOW.md`.

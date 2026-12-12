@@ -5,7 +5,7 @@ on:
     branches: [develop, main]
 
 jobs:
-  no-ai-trailers:
+  commit-trailers:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,9 +23,9 @@ jobs:
             echo "Nenhum commit novo para auditar."
             exit 0
           fi
-          PATTERN='(Co-authored-by:.*Cursor|Made-with:.*Cursor|cursoragent@cursor\.com|@cursor\.com>)'
+          PATTERN='^(Co-authored-by|Made-with):'
           if git log "$RANGE" --format='%B' | grep -iE "$PATTERN"; then
-            echo "::error::Rastros de ferramenta de IA detectados nos commits. Remova trailers antes do merge."
+            echo "::error::Trailers de coautoria não são permitidos. Remova-os antes do merge."
             exit 1
           fi
           echo "OK: mensagens de commit limpas."
