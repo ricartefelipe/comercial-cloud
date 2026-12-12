@@ -19,8 +19,8 @@ fi
 echo "develop está $AHEAD commit(s) à frente de main."
 
 if git log origin/main..develop --format='%B' | grep -iE \
-  '(Co-authored-by:.*Cursor|Made-with:.*Cursor|cursoragent@cursor\.com)'; then
-  echo "Erro: commits com rastros de IA detectados. Limpe antes do release." >&2
+  '^(Co-authored-by|Made-with):'; then
+  echo "Erro: commits com trailers de coautoria. Limpe antes do release." >&2
   exit 1
 fi
 
@@ -33,7 +33,7 @@ Merge de \`develop\` em \`main\` para produção / piloto AWS.
 
 ## Checklist
 - [ ] CI verde em develop
-- [ ] Sem trailers de IA nos commits
+- [ ] Mensagens de commit no padrão
 - [ ] Deploy piloto após merge: \`SCHEME=https ./scripts/aws-deploy-comercial-ec2.sh\`
 
 EOF
